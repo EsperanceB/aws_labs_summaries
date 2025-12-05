@@ -1,0 +1,56 @@
+# README: DynamoDB Performance and Cost Optimization Lab
+
+## Context
+You acted as a database administrator for *AnyCompany*, a fast food chain using Amazon DynamoDB for its customer review system.  
+The lab focused on optimizing performance and reducing costs while managing five years of customer data.
+
+---
+
+## Objectives
+- Compare **AWS SDK vs. S3 Import** for data migration.
+- Implement efficient **data lifecycle management**.
+- Utilize **DynamoDB Standard vs. Standard-IA storage classes**.
+- Configure **TTL, Streams, and Lambda** for automation.
+- Store images efficiently using **S3 with metadata references**.
+- Optimize **schema design** for performance and cost.
+
+---
+
+## Key Findings
+
+### 1. Data Load Optimization
+- **AWS SDK:** Consumes Write Capacity Units (WCUs) for each item.
+- **S3 Import:** Bulk load process avoids WCUs → cheaper for large migrations.
+
+### 2. External Storage Efficiency
+- **Direct image storage in DynamoDB:** High read/write costs.
+- **S3 + metadata references:** Significantly lower capacity usage.
+
+### 3. Tiered Storage Implementation
+- **Standard storage:** For frequently accessed data.
+- **Standard-IA storage:** For infrequent data.
+- **Automation:** TTL + Streams + Lambda move expired data to cheaper storage.
+
+### 4. Schema Optimization
+- Simplified IDs, codes, and reviews.
+- Reduced read capacity units (e.g., 297 vs. 545.5).
+- Demonstrated efficiency gains from schema tuning.
+
+---
+
+## Conclusion
+- **S3 Import** is ideal for bulk migrations.  
+- **S3 + metadata references** outperform direct image storage.  
+- **Tiered storage** balances cost and access needs.  
+- **Schema optimization** reduces resource consumption.  
+
+---
+
+## Overall Strategy
+A holistic approach combining:
+- Migration methods  
+- Storage optimization  
+- Automated lifecycle management  
+- Schema design  
+
+This achieves both **performance** and **cost efficiency** in DynamoDB.
